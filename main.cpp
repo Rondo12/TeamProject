@@ -13,12 +13,14 @@ using namespace std;
 
 const int REPS = 5;
 
-// sizes for O(n^2) sorts and faster sorts
-const int SLOW_SIZES[] = {1000, 2000, 4000, 8000, 16000, 32000};
-const int FAST_SIZES[] = {1000, 2000, 4000, 8000, 16000, 32000, 64000,
-                          128000, 256000, 512000, 1024000};
-const int NUM_SLOW_SIZES = 6;
-const int NUM_FAST_SIZES = 11;
+const int SIZES[] = {4000, 8000, 16000, 32000, 64000, 128000, 256000,
+                     512000, 1024000, 2048000, 4096000, 8192000, 16384000};
+const int NUM_SIZES = 13;
+
+// O(n^2) cases use 4000 to 64000
+// faster cases use 16000 to 16384000
+const int SLOW_MAX = 64000;
+const int FAST_MIN = 16000;
 
 const string INPUT_TYPES[] = {"sorted", "reversed", "random", "equal", "mergeworst"};
 const int NUM_INPUT_TYPES = 5;
@@ -26,20 +28,32 @@ const int NUM_INPUT_TYPES = 5;
 struct Algorithm {
     string name;
     void (*sort)(vector<int>&);
-    bool slow; // O(n^2) so small sizes only
 };
 
 const Algorithm ALGORITHMS[] = {
-    {"insertion", insertionSort, true},
-    {"selection", selectionSort, true},
-    {"bubble",    bubbleSort,    true},
-    {"merge",     mergeSort,     false},
-    {"quick",     quickSort,     false},
-    {"heap",      heapSort,      false},
-    {"counting",  countingSort,  false},
-    {"radix",     radixSort,     false},
+    {"insertion", insertionSort},
+    {"selection", selectionSort},
+    {"bubble",    bubbleSort},
+    {"merge",     mergeSort},
+    {"quick",     quickSort},
+    {"heap",      heapSort},
+    {"counting",  countingSort},
+    {"radix",     radixSort},
 };
 const int NUM_ALGORITHMS = 8;
+
+// true if algorithm is O(n^2) on this input
+// these use small sizes only
+bool isQuadratic(string name, string type)
+{
+    if (name == "selection")
+        return true;
+    if (name == "insertion" || name == "bubble")
+        return type != "sorted" && type != "equal";
+    if (name == "quick")
+        return type == "equal";
+    return false;
+}
 
 // input generation
 // values in [0, n-1]
@@ -113,9 +127,8 @@ int main()
 
     for (int t = 0; t < NUM_INPUT_TYPES; t++) {
         string type = INPUT_TYPES[t];
-        for (int s = 0; s < NUM_FAST_SIZES; s++) {
-            int n = FAST_SIZES[s];
-            bool slowSize = n <= SLOW_SIZES[NUM_SLOW_SIZES - 1];
+        for (int s = 0; s < NUM_SIZES; s++) {
+            int n = SIZES[s];
 
             for (int rep = 0; rep < REPS; rep++) {
                 // same seed gives same input for every algorithm
@@ -124,9 +137,10 @@ int main()
 
                 for (int k = 0; k < NUM_ALGORITHMS; k++) {
                     Algorithm alg = ALGORITHMS[k];
-                    // quicksort is O(n^2) on equal input
-                    bool slow = alg.slow || (alg.name == "quick" && type == "equal");
-                    if (slow && !slowSize)
+                    bool slow = isQuadratic(alg.name, type);
+                    if (slow && n > SLOW_MAX)
+                        continue;
+                    if (!slow && n < FAST_MIN)
                         continue;
 
                     vector<int> a = input;

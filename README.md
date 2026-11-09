@@ -21,7 +21,8 @@ g++ -O2 -static -Wl,--stack,268435456 -o sortbench main.cpp sorts.cpp
   - `equal`: all n/2
   - `mergeworst`: permutation that forces max merge sort comparisons
 - Same input given to every algorithm (fixed seed per input type, n, rep).
-- Sizes: O(n^2) sorts (insertion, selection, bubble) 1000..32000; others 1000..1024000. Doubling.
+- Sizes: O(n^2) cases 4000..64000; all other cases 16000..16384000. Doubling.
+  - O(n^2) cases: selection on all inputs, insertion and bubble except on `sorted` and `equal`, quicksort on `equal`.
 - 5 reps per test. Time with `chrono::steady_clock`, in ms.
 - Each output is checked for sortedness.
 - Quicksort: median of three pivot, CLRS partition. O(n^2) on `equal`, so only small sizes there.
