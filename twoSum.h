@@ -4,6 +4,8 @@
 
 #include <vector>
 
-std::vector<int> twoSum(const std::vector<int>& nums, int target);
+using namespace std;
+
+vector<int> twoSum(const vector<int>& nums, int target);
 
 #endif
