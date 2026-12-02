@@ -1,6 +1,6 @@
 //twoSum.h 
-#ifndef TWO_SUM_H
-#define TWO_SUM_H
+#ifndef twoSum.h
+#define twoSum.h
 
 #include <vector>
 
