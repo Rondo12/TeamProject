@@ -1,11 +1,13 @@
-//twoSum.h 
-#ifndef twoSum_H
-#define TwoSum_H
+// twoSum.h
+#ifndef TWOSUM_H
+#define TWOSUM_H
 
 #include <vector>
 
 using namespace std;
 
-vector<int> twoSumBruteForce(const vector<int>& nums, int target);
+// returns indices {i, j} with s[i] + s[j] == target
+// returns {} if no pair exists
+vector<int> twoSumBruteForce(const vector<int>& s, int target);
 
 #endif

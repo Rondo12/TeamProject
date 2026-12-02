@@ -3,16 +3,16 @@
 using namespace std;
 
 // brute force solution
-// adds every possible pair in the array, then checks if a pair matches to return the answer
-
+// checks every pair i < j until one adds to target
 vector<int> twoSumBruteForce(const vector<int>& s, int target) {
-        for (int i = 0; i < s.size(); i++) {
-            for (int j = i + 1; j < s.size(); j++ ) { // searches through every possible combination i has before incremented
+    int n = s.size();
+    for (int i = 0; i < n; i++) {
+        // pairs s[i] with every element after it
+        for (int j = i + 1; j < n; j++) {
             if (target == s[i] + s[j]) {
-                return {i , j};
-                }
+                return {i, j};
             }
         }
-        return {}; // returns nothing if the answer is not found
     }
-
+    return {}; // no pair found
+}
