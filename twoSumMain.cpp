@@ -29,8 +29,8 @@ vector<int> nums1 = {2, 7, 11, 15};
     printResult(test3);
 
     vector<int> nums4 = {1, 2, 3};
-    vector<int> out4 = twoSum(nums4, 100);
-    printResult(out4);
+    vector<int> test4 = twoSum(nums4, 100);
+    printResult(test4);
 
     return 0;
     return 0;
