@@ -16,3 +16,18 @@ vector<int> twoSumBruteForce(const vector<int>& s, int target) {
     }
     return {}; // no pair found
 }
+
+vector<int> twoSumSingleHash(vector<int> num, int x)
+    {
+        unordered_map<int, int> hashMap;
+        for(int i = 0; i < num.size(); i++)
+        {
+            int complement = x - num[i];
+            if(hashMap.find(complement) != hashMap.end())
+                return{hashMap[complement], i};
+
+            hashMap[num[i]] = i;
+        }
+
+        return{};
+    }
