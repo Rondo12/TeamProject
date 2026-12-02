@@ -1,0 +1,44 @@
+// test for two-sum
+// each case lists input, target and whether a pair exists
+
+#include <iostream>
+#include <vector>
+#include <string>
+#include "../src/twoSum.h"
+
+using namespace std;
+
+int failures = 0;
+
+// found pair must be two different indices that add to target
+void check(string name, vector<int> s, int target, bool expected)
+{
+    vector<int> r = twoSumBruteForce(s, target);
+    bool ok;
+    if (expected) {
+        int n = s.size();
+        ok = r.size() == 2 && r[0] >= 0 && r[0] < r[1] && r[1] < n
+             && s[r[0]] + s[r[1]] == target;
+    } else {
+        ok = r.empty();
+    }
+    cout << (ok ? "pass " : "FAIL ") << name << endl;
+    if (!ok)
+        failures++;
+}
+
+int main()
+{
+    check("first two", {2, 7, 11, 15}, 9, true);
+    check("equal values", {3, 3}, 6, true);
+    check("negatives", {-10, -3, 4, 8, 12}, 2, true);
+    check("last pair only", {1, 2, 3, 4}, 7, true);
+    check("zeros", {0, 0}, 0, true);
+    check("no pair", {1, 2, 3}, 100, false);
+    check("no self pair", {5}, 10, false);
+    check("empty", {}, 5, false);
+
+    if (failures == 0)
+        cout << "all tests passed" << endl;
+    return failures == 0 ? 0 : 1;
+}
