@@ -1,5 +1,5 @@
 //twoSum main.cpp
-#include "two_sum.h"
+#include "twoSum.h"
 #include <iostream>
 #include <vector>
 
