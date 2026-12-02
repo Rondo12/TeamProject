@@ -6,6 +6,6 @@
 
 using namespace std;
 
-vector<int> twoSum(const vector<int>& nums, int target);
+vector<int> twoSumBruteForce(const vector<int>& nums, int target);
 
 #endif
