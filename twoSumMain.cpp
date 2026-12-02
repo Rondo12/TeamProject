@@ -16,22 +16,25 @@ void printAnswer(const vector<int>& solutionIndex) {
 
 int main() {
 
+    // test one, solution is 2 + 7 so index 0 and 1
 vector<int> nums1 = {2, 7, 11, 15};
     vector<int> test1 = twoSum(nums1, 9);
-    printResult(test1);
+    printAnswer(test1);
 
+    // test one, solution is 3 + 3 so index 0 and 1
     vector<int> nums2 = {3, 3};
     vector<int> test2 = twoSum(nums2, 6);
-    printResult(test2);
-
+    printAnswer(test2);
+    
+    // test one, solution is -10 + 12 so index 0 and 4
     vector<int> nums3 = {-10, -3, 4, 8, 12};
     vector<int> test3 = twoSum(nums3, 2);
-    printResult(test3);
+    printAnswer(test3);
 
+    // test 4, no solution no two numbers int vector nums4 can add to 100
     vector<int> nums4 = {1, 2, 3};
     vector<int> test4 = twoSum(nums4, 100);
-    printResult(test4);
+    printAnswer(test4);
 
-    return 0;
     return 0;
 }
