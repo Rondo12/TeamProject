@@ -10,7 +10,9 @@ Part 1 compares theoretical and measured performance of 8 sorting algorithms. Pa
 - Matthew Silva
 
 ## Language and environment
-C++11, standard library only. Built and tested with g++ 16.2.0 (MSYS2 UCRT64) on Windows 11. The sorts use no library sort calls.
+- C++11, std library
+- g++ 16.2.0 (MSYS2 UCRT64)
+- Windows 11
 
 ## Layout
 ```
@@ -81,5 +83,5 @@ TODO: efficient solution.
 - PowerShell needs the quotes around `-Wl,--stack,268435456`.
 - Linux and macOS: drop `-static` and `--stack`. If quicksort crashes, run `ulimit -s unlimited`.
 - Comparison sort times include the cost of counting comparisons.
-- Times depend on the machine. Ours: Ryzen 7 9800X3D, 32 GB DDR5-6400.
+- Times depend on the machine. (Times were taken on a machine with a Ryzen 7 9800X3D, 32 GB DDR5-6400).
 - 88 of 1840 runs take under 50 µs, mostly O(n) insertion and bubble sort cases at small n.
