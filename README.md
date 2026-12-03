@@ -22,7 +22,7 @@ part1_sorting/
   tests/   test_sorts.cpp (correctness test)
   data/    medians.csv (median results of our run)
 part2_twosum/
-  src/     twoSum.h, twoSum.cpp, twoSumMain.cpp (examples)
+  src/     twoSum.h, twoSum.cpp (both solutions), twoSumMain.cpp (examples)
   tests/   test_twosum.cpp
 ```
 
@@ -50,16 +50,24 @@ Runs all 8 sorts on sorted, reversed, random and equal input, n from 0 to 1001. 
 ## Part 2: two-sum
 Run from `part2_twosum/`.
 
+Solutions:
+- `twoSumBruteForce` checks every pair. O(n^2).
+- `twoSumSingleHash` makes one pass. It looks up each element's complement (target minus the element) in a hash map of the elements before it. O(n) expected.
+
 Examples:
 ```
 g++ -O2 -static -o twosum src/twoSum.cpp src/twoSumMain.cpp
 ./twosum
 ```
-Prints a pair's indices for each of 4 example arrays, or `[]` if none:
+Runs both solutions on 4 example arrays, brute force first. Prints a pair's indices, or `[]` if none:
 ```
 [0, 1]
 [0, 1]
+[0, 1]
+[0, 1]
 [0, 4]
+[0, 4]
+[], No solutions Found.
 [], No solutions Found.
 ```
 
@@ -68,9 +76,7 @@ Test:
 g++ -O2 -static -o test_twosum tests/test_twosum.cpp src/twoSum.cpp
 ./test_twosum
 ```
-Runs 8 cases, including empty input, no pair, and a pair only at the end. Prints `pass` or `FAIL` per case.
-
-TODO: efficient solution.
+Runs 8 cases on each solution, including empty input, no pair, and a pair only at the end. Prints `pass` or `FAIL` per case, then `all tests passed` if none fail.
 
 ## Notes
 - Input values lie in [0, n-1].
