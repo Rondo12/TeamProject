@@ -11,9 +11,10 @@ using namespace std;
 int failures = 0;
 
 // found pair must be two different indices that add to target
-void check(string name, vector<int> s, int target, bool expected)
+template <typename TwoSumFunction>
+void check(string name, TwoSumFunction twoSum, vector<int> s, int target, bool expected)
 {
-    vector<int> r = twoSumBruteForce(s, target);
+    vector<int> r = twoSumBrute(s, target);
     bool ok;
     if (expected) {
         int n = s.size();
@@ -29,14 +30,23 @@ void check(string name, vector<int> s, int target, bool expected)
 
 int main()
 {
-    check("first two", {2, 7, 11, 15}, 9, true);
-    check("equal values", {3, 3}, 6, true);
-    check("negatives", {-10, -3, 4, 8, 12}, 2, true);
-    check("last pair only", {1, 2, 3, 4}, 7, true);
-    check("zeros", {0, 0}, 0, true);
-    check("no pair", {1, 2, 3}, 100, false);
-    check("no self pair", {5}, 10, false);
-    check("empty", {}, 5, false);
+    check("first two", twoSumBrute, {2, 7, 11, 15}, 9, true);
+    check("equal values", twoSumBrute, {3, 3}, 6, true);
+    check("negatives", twoSumBrute, {-10, -3, 4, 8, 12}, 2, true);
+    check("last pair only", twoSumBrute,{1, 2, 3, 4}, 7, true);
+    check("zeros", twoSumBrute, {0, 0}, 0, true);
+    check("no pair", twoSumBrute, {1, 2, 3}, 100, false);
+    check("no self pair", twoSumBrute, {5}, 10, false);
+    check("empty", twoSumBrute, {}, 5, false);
+    
+    check("first two", twoSumSingleHash, {2, 7, 11, 15}, 9, true);
+    check("equal values", twoSumSingleHash, {3, 3}, 6, true);
+    check("negatives", twoSumSingleHash, {-10, -3, 4, 8, 12}, 2, true);
+    check("last pair only", twoSumSingleHash,{1, 2, 3, 4}, 7, true);
+    check("zeros", twoSumSingleHash, {0, 0}, 0, true);
+    check("no pair", twoSumSingleHash, {1, 2, 3}, 100, false);
+    check("no self pair", twoSumSingleHash, {5}, 10, false);
+    check("empty", twoSumSingleHash, {}, 5, false);
 
     if (failures == 0)
         cout << "all tests passed" << endl;
